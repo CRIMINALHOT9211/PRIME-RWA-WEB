@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="PRIME GHOST — Rojgar With Ankit. Batches, subjects, lectures, videos and notes in one calm place.">
+<title>PRIME GHOST — Rojgar With Ankit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050607'/%3E%3Cpath d='M20 46V18h12a10 10 0 0 1 0 20h-6v8z' fill='%2389AACC'/%3E%3Ccircle cx='45' cy='20' r='4' fill='%238B7EC8'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('pg_theme')==='light')document.documentElement.className='light'}catch(e){}</script>
+<style>
+/* ══════════════ PRIME ACADEMY design tokens (from reference globals.css) ══════════════ */
+:root{
+  --radius:.75rem;
+  --background:#050607;--foreground:#f5f5f5;--card:#0a0a0a;--card-foreground:#f5f5f5;
+  --primary:#89aacc;--primary-foreground:#050607;--secondary:#1f1f1f;--muted:#16181b;
+  --muted-foreground:#888888;--accent:#4e85bf;--destructive:#e5484d;
+  --border:rgba(245,245,245,.09);--input:#1f1f1f;--ring:#89aacc;
+  --prime-blue:#89aacc;--prime-deep:#4e85bf;--prime-violet:#8b7ec8;
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+html.light{
+  --background:#f5f5f2;--foreground:#111111;--card:#fbfbf9;--card-foreground:#111111;
+  --primary:#4e85bf;--primary-foreground:#ffffff;--secondary:#ecece6;--muted:#ecece6;
+  --muted-foreground:#666666;--accent:#4e85bf;--destructive:#d93a3f;
+  --border:#d9d9d4;--input:#d9d9d4;--ring:#4e85bf;
+  --prime-blue:#4e85bf;--prime-deep:#3b6d9f;--prime-violet:#7a6bb8;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{font-family:var(--font);background:var(--background);color:var(--foreground);min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01";line-height:1.5;
+  -webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+img,svg,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--prime-blue) 35%,transparent)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted-foreground) 30%,transparent);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--prime-blue) 45%,transparent)}
+
+/* ── Prime utilities ── */
+.glass-card{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);box-shadow:0 1px 0 0 color-mix(in srgb,var(--foreground) 4%,transparent) inset,0 18px 40px -24px rgba(0,0,0,.55)}
+.prime-title{letter-spacing:-.045em}
+.text-gradient-prime{background:linear-gradient(100deg,var(--foreground) 20%,var(--prime-blue) 55%,var(--prime-violet) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hairline{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--prime-blue) 55%,transparent),transparent);height:1px}
+.prime-sheen{position:relative;overflow:hidden}
+.prime-sheen::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--sheen-x,50%) var(--sheen-y,0%),color-mix(in srgb,var(--prime-blue) 14%,transparent),transparent 65%);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.prime-sheen:hover::after{opacity:1}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.ic{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:100%;max-width:72rem;margin:0 auto;padding:0 1rem}
+@media(min-width:640px){.wrap{padding:0 1.5rem}}
+.cap{text-transform:capitalize}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.35em;color:color-mix(in srgb,var(--primary) 90%,transparent)}
+
+/* ── Background (galaxy) ── */
+#bg{position:fixed;inset:0;z-index:-10;overflow:hidden;background:#050607;pointer-events:none}
+#bg .orbit{position:absolute;inset:-4%;background:#050607 center/cover no-repeat;filter:saturate(.82) brightness(.62) contrast(1.05);animation:orbit 70s ease-in-out infinite}
+#bg .g1{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(120,160,210,.10),transparent 70%)}
+#bg .g2{position:absolute;inset:0;background:radial-gradient(ellipse 45% 35% at 72% 72%,rgba(139,126,200,.07),transparent 70%)}
+#bg .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(5,6,7,.62) 86%,#050607 100%)}
+#bg .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,7,.55),transparent,rgba(5,6,7,.8))}
+#bg .light{position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,245,242,.90),rgba(245,245,242,.97));display:none}
+html.light #bg .vig,html.light #bg .veil{display:none}
+html.light #bg .light{display:block}
+html.light #bg{background:#f5f5f2}
+#bg .star{position:absolute;border-radius:50%;background:#fff;animation:drift ease-in-out infinite}
+@keyframes orbit{0%,100%{transform:scale(1) rotate(0) translate(0,0)}50%{transform:scale(1.055) rotate(.6deg) translate(-6px,4px)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+
+/* ── Loader ── */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#050607;color:#f5f5f5;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+#loader.exit{opacity:0;pointer-events:none}
+.ld-glow{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(78,133,191,.16) 0%,rgba(139,126,200,.07) 40%,transparent 70%);animation:ldglow 6s ease-in-out infinite}
+@keyframes ldglow{0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.08);opacity:.9}}
+.ld-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#050607 92%)}
+.ld-center{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 1rem}
+.ld-brand{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;animation:rise .7s ease-out both}
+.ld-mono{width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;border-radius:.75rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.mono-p{font-weight:700;background:linear-gradient(135deg,#89aacc,#8b7ec8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.045em}
+.ld-mono .mono-p{font-size:1.25rem}
+.ld-name{font-size:.875rem;font-weight:600;letter-spacing:.42em;color:rgba(255,255,255,.9)}
+.ld-word-wrap{position:relative;height:5rem;width:100%;overflow:hidden}
+.ld-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:600;color:#f5f5f5;opacity:0}
+.ld-word span{color:#89aacc}
+.ld-word.in{animation:wordin .3s var(--ease) both}
+.ld-word.out{animation:wordout .3s var(--ease) both}
+@media(min-width:640px){.ld-word{font-size:3.75rem}}
+@keyframes wordin{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes wordout{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-18px);filter:blur(6px)}}
+.ld-rail{margin-top:2.5rem;width:14rem}
+@media(min-width:640px){.ld-rail{width:16rem}}
+.ld-bar{height:1px;width:100%;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1)}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4e85bf,#89aacc,#8b7ec8)}
+.ld-row{margin-top:.75rem;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.4)}
+.ld-row b{font-weight:400;color:rgba(255,255,255,.7)}
+
+/* ── Header ── */
+.hdr{position:sticky;top:0;z-index:40;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);background:color-mix(in srgb,var(--background) 70%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:hdrin .55s var(--ease) both;padding-top:env(safe-area-inset-top)}
+@keyframes hdrin{from{opacity:0;transform:translateY(-14px)}}
+.hdr-in{display:flex;align-items:center;gap:.75rem;height:4rem}
+.brand{display:flex;align-items:center;gap:.625rem;flex:none}
+.brand-mono{width:2.25rem;height:2.25rem;display:flex;align-items:center;justify-content:center;border-radius:.5rem;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.brand-mono .mono-p{font-size:1rem}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:.28em}
+.brand-name small{font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--muted-foreground);margin-left:.4em}
+.hdr-title{font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex:none}
+.iconbtn{width:2.5rem;height:2.5rem;flex:none;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--border);color:var(--muted-foreground);transition:border-color .2s,color .2s,transform .15s;font-size:1rem}
+.iconbtn:hover{border-color:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--foreground)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn .ic{width:1.1em;height:1.1em}
+html.light .t-sun{display:none}html:not(.light) .t-moon{display:none}
+@media(max-width:560px){.brand-name small{display:none}}
+@media(max-width:380px){.brand-name{letter-spacing:.2em;font-size:13px}}
+
+/* ── Views ── */
+main#app{flex:1;padding-top:2rem;padding-bottom:5rem}
+.view{animation:view .5s var(--ease) both}
+@keyframes view{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.rise{animation:rise .45s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.hero{text-align:center;padding:2.5rem 0 2rem}
+.hero-title{font-size:3rem;line-height:1.05;font-weight:700;margin-top:1rem;animation:hero .7s var(--ease) .08s both}
+@keyframes hero{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero-sub{max-width:36rem;margin:1.25rem auto 0;font-size:15px;line-height:1.65;color:var(--muted-foreground);animation:rise .6s var(--ease) .22s both}
+.hero-line{max-width:20rem;margin:1.75rem auto 0;display:flex;align-items:center;gap:.75rem;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:color-mix(in srgb,var(--muted-foreground) 70%,transparent);white-space:nowrap;animation:rise .6s ease .4s both}
+.hero-line .hairline{flex:1}
+@media(min-width:640px){.hero{padding:4rem 0 3rem}.hero-title{font-size:4.5rem}}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:2.5rem}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr);gap:1rem}}
+.stat{border-radius:1rem;padding:1rem 1.125rem}
+.stat-n{font-size:1.625rem;font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.stat-l{margin-top:.35rem;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--muted-foreground)}
+.stat-s{margin-top:.2rem;font-size:11px;color:color-mix(in srgb,var(--muted-foreground) 80%,transparent)}
+.stat-d{font-size:1rem;letter-spacing:-.02em;padding-top:.3rem}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.sec-head h2{font-size:1.25rem;font-weight:600}
+.sec-head p{margin-top:.25rem;font-size:14px;color:var(--muted-foreground)}
+.search{position:relative;display:flex;align-items:center;margin-bottom:1.25rem}
+.search>.ic{position:absolute;left:1rem;font-size:1rem;color:var(--muted-foreground);pointer-events:none}
+.search input{width:100%;height:3rem;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 60%,transparent);padding:0 2.75rem;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted-foreground)}
+.search input:focus{border-color:color-mix(in srgb,var(--primary) 55%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent)}
+.search .clear{position:absolute;right:.5rem;width:2rem;height:2rem;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground)}
+.search .clear:hover{color:var(--foreground)}
+.search input::-webkit-search-cancel-button{display:none}
+
+.grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.list{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media(min-width:900px){.list.two{grid-template-columns:repeat(2,1fr)}}
+
+/* batch card */
+.card{display:flex;flex-direction:column;border-radius:1rem;text-align:left;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.card:active{transform:scale(.985)}
+.thumb{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:color-mix(in srgb,var(--secondary) 40%,transparent)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease-out}
+.card:hover .thumb img{transform:scale(1.045)}
+.thumb-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--primary) 50%,transparent);font-size:2.5rem}
+.g0{background:linear-gradient(135deg,rgba(78,133,191,.25),transparent 70%)}
+.g1{background:linear-gradient(135deg,rgba(139,126,200,.25),transparent 70%)}
+.g2{background:linear-gradient(135deg,rgba(137,170,204,.20),transparent 70%)}
+.pill-on-img{position:absolute;right:.75rem;bottom:.75rem;border-radius:999px;background:rgba(0,0,0,.6);padding:.25rem .75rem;font-size:12px;font-weight:600;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card-body{display:flex;flex-direction:column;gap:.5rem;padding:1rem;flex:1}
+.card-title{font-size:15px;font-weight:600;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin-top:auto;padding-top:.5rem;font-size:11px;color:color-mix(in srgb,var(--muted-foreground) 85%,transparent)}
+.meta span{display:flex;align-items:center;gap:.3rem}
+.meta .ic{width:12px;height:12px}
+
+/* subject card */
+.sub{padding:1.25rem;border-radius:1rem}
+.sub-top{display:flex;align-items:center;justify-content:space-between}
+.sub-ic{width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;border-radius:.75rem;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary);font-size:1.25rem}
+.tag{border-radius:999px;border:1px solid var(--border);padding:.25rem .625rem;font-size:11px;color:var(--muted-foreground);white-space:nowrap}
+.sub h3{margin-top:1rem;font-size:1rem;font-weight:600;line-height:1.35;word-break:break-word}
+.sub .meta{margin-top:.5rem;padding-top:0}
+.go{margin-top:1rem;display:flex;align-items:center;gap:.25rem;font-size:12px;font-weight:500;color:var(--primary)}
+.go .ic{width:14px;height:14px;transition:transform .2s}
+.card:hover .go .ic{transform:translateX(3px)}
+
+/* batch hero */
+.bhero{border-radius:1.5rem;overflow:hidden}
+.bhero .thumb{aspect-ratio:16/9}
+@media(min-width:640px){.bhero .thumb{aspect-ratio:21/9}}
+.bhero .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--background) 85%,transparent),color-mix(in srgb,var(--background) 20%,transparent),transparent)}
+.bhero-b{padding:1.5rem}
+@media(min-width:640px){.bhero-b{padding:2rem}}
+.bhero h1{margin-top:.75rem;font-size:1.5rem;line-height:1.2;font-weight:700;word-break:break-word}
+@media(min-width:640px){.bhero h1{font-size:2.25rem}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.info-chip{display:flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid var(--border);padding:.3rem .75rem;font-size:12px;color:var(--muted-foreground)}
+.info-chip .ic{width:13px;height:13px;color:var(--primary)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:12px;color:var(--muted-foreground)}
+.crumbs a:hover{color:var(--primary)}
+.crumbs .ic{width:12px;height:12px;opacity:.6}
+
+.block-title{margin:2rem 0 1rem;display:flex;align-items:center;gap:.625rem;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.block-title .ic{color:var(--primary);font-size:1rem}
+.block-title em{margin-left:auto;font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted-foreground)}
+
+/* lecture card */
+.lec{display:flex;align-items:center;gap:.875rem;border-radius:1rem;padding:.875rem;transition:transform .25s var(--ease),border-color .25s}
+.lec:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.lec:active{transform:scale(.985)}
+.lec-n{flex:none;min-width:2.75rem;height:2.75rem;padding:0 .4rem;display:flex;align-items:center;justify-content:center;border-radius:.75rem;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary);font-weight:700;font-size:15px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lec-n.big{font-size:12px}
+.lec-b{min-width:0;flex:1}
+.lec-ctx{font-size:11px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.15rem}
+.lec-t{font-size:14px;font-weight:600;line-height:1.35;word-break:break-word}
+.lec-m{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;margin-top:.4rem}
+.lec-teacher{display:flex;align-items:center;gap:.3rem;font-size:12px;color:var(--muted-foreground);margin-right:.25rem}
+.lec-teacher .ic{width:12px;height:12px}
+.bdg{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.15rem .55rem;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);color:var(--muted-foreground)}
+.bdg .ic{width:10px;height:10px}
+.bdg.v{border-color:color-mix(in srgb,var(--primary) 40%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)}
+.bdg.p{background:color-mix(in srgb,var(--prime-violet) 14%,transparent);border-color:color-mix(in srgb,var(--prime-violet) 40%,transparent);color:var(--prime-violet)}
+.bdg.off{opacity:.6;text-transform:none;letter-spacing:0;font-weight:500}
+.lec-go{flex:none;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--border);color:var(--muted-foreground);transition:all .25s}
+.lec:hover .lec-go{border-color:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--primary)}
+.lec-go .ic{width:14px;height:14px}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;height:2.25rem;padding:0 .9rem;border-radius:999px;border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--muted-foreground);transition:all .2s;background:transparent}
+.chip .ic{width:14px;height:14px}
+.chip:hover{color:var(--foreground);border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.chip[aria-pressed=true],.chip.on{border-color:color-mix(in srgb,var(--primary) 45%,transparent);background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--foreground)}
+.chip:active{transform:scale(.96)}
+select.chip{-webkit-appearance:none;appearance:none;padding-right:1rem;max-width:100%;background:color-mix(in srgb,var(--card) 60%,transparent);cursor:pointer}
+select.chip option{background:var(--card);color:var(--foreground)}
+.more-btn{display:block;margin:1.5rem auto 0;border-radius:999px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent);padding:.65rem 1.5rem;font-size:13px;font-weight:500;color:var(--primary);transition:all .2s}
+.more-btn:hover{background:color-mix(in srgb,var(--primary) 20%,transparent)}
+.more-btn:active{transform:scale(.98)}
+.sentinel{height:1px}
+.status{font-size:12px;color:var(--muted-foreground);margin:.25rem 0 1rem;display:flex;align-items:center;gap:.5rem;min-height:1.25rem}
+
+/* player */
+.pwrap{max-width:60rem;margin:0 auto}
+.player{position:relative;border-radius:1.5rem;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid var(--border);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.player video{width:100%;height:100%;background:#000;object-fit:contain}
+.p-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.25rem;text-align:center;background:rgba(5,6,7,.72);color:#f5f5f5;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .25s}
+.p-ov.clear{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.p-ov h3{font-size:1.05rem;font-weight:600}
+.p-ov p{font-size:13px;color:rgba(255,255,255,.62);max-width:26rem;line-height:1.55}
+.p-ic{width:3.5rem;height:3.5rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.p-ic.err{border:1px solid rgba(229,72,77,.3);background:rgba(229,72,77,.1);color:#ff8b8f}
+.p-ic.nov{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6)}
+.p-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.75rem;padding:.65rem 1.1rem;font-size:14px;font-weight:600;transition:all .2s}
+.btn:active{transform:scale(.98)}
+.btn .ic{width:16px;height:16px}
+.btn-p{background:linear-gradient(90deg,#4e85bf,#89aacc);color:#050607;box-shadow:0 8px 24px -8px rgba(78,133,191,.5)}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-o{border:1px solid var(--border);background:color-mix(in srgb,var(--secondary) 60%,transparent);color:var(--foreground)}
+.btn-o:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--primary)}
+.btn.full{width:100%}
+.btn-r{border-radius:999px;padding:.5rem 1.25rem;font-size:13px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)}
+.pinfo{margin-top:1.25rem;border-radius:1.5rem;padding:1.25rem}
+@media(min-width:640px){.pinfo{padding:1.75rem}}
+.pinfo h1{margin-top:.5rem;font-size:1.35rem;line-height:1.3;font-weight:700;word-break:break-word}
+@media(min-width:640px){.pinfo h1{font-size:1.75rem}}
+.pteacher{margin-top:.6rem;display:flex;align-items:center;gap:.5rem;font-size:14px;color:var(--muted-foreground)}
+.pteacher .ic{color:var(--primary)}
+.prow{margin-top:1.25rem}
+.prow>.lbl{display:block;margin-bottom:.55rem;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--muted-foreground)}
+.pdfs{display:grid;gap:.5rem}
+@media(min-width:640px){.pdfs{grid-template-columns:repeat(2,1fr)}}
+.pdfs .btn{justify-content:flex-start;text-align:left}
+.pdfs .btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pdfs .btn .ext{margin-left:auto;opacity:.6;flex:none}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.25rem}
+.pnav .btn{justify-content:space-between;min-width:0}
+.pnav .btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav .btn.dis{opacity:.4;pointer-events:none}
+.kbd{font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--muted-foreground) 80%,transparent);margin-top:1rem;display:none}
+@media(hover:hover) and (min-width:640px){.kbd{display:block}}
+
+/* states */
+.state{max-width:28rem;margin:2rem auto;border-radius:1rem;padding:2.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;animation:rise .45s var(--ease) both}
+.state-ic{width:3.5rem;height:3.5rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:1px solid var(--border);background:color-mix(in srgb,var(--secondary) 40%,transparent);color:var(--muted-foreground)}
+.state-ic.err{border-color:color-mix(in srgb,var(--destructive) 25%,transparent);background:color-mix(in srgb,var(--destructive) 10%,transparent);color:color-mix(in srgb,var(--destructive) 85%,transparent)}
+.state h3{font-size:1.125rem;font-weight:600}
+.state p{font-size:14px;line-height:1.6;color:var(--muted-foreground);word-break:break-word}
+.state code{font-family:var(--mono);font-size:12px;color:var(--foreground)}
+.state .acts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:dot .9s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.14s}.dots i:nth-child(3){animation-delay:.28s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-7px);opacity:1}}
+.p-ov .dots i{background:#89aacc}
+.sk{background:color-mix(in srgb,var(--secondary) 50%,transparent);animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite;border-radius:.5rem}
+@keyframes pulse{50%{opacity:.5}}
+.sk-card{border-radius:1rem;overflow:hidden}
+.sk-card .sk{border-radius:0}
+.sk-card .b{padding:1rem;display:grid;gap:.75rem}
+.sk-card .b .sk{border-radius:.25rem}
+.grid>.state,.list>.state{grid-column:1/-1;width:100%}
+
+/* footer */
+.foot{margin-top:auto;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--background) 60%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
+.foot-in{display:flex;flex-direction:column;gap:1.5rem;padding-top:2rem;padding-bottom:2rem}
+@media(min-width:640px){.foot-in{flex-direction:row;align-items:center;justify-content:space-between}}
+.foot .brand-name{font-size:14px;letter-spacing:.3em}
+.foot-tag{font-size:12px;color:var(--muted-foreground)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.foot-links a{display:flex;align-items:center;gap:.5rem;border-radius:999px;border:1px solid var(--border);padding:.5rem 1rem;font-size:12px;font-weight:500;color:var(--muted-foreground);transition:all .2s}
+.foot-links a:hover{border-color:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--foreground)}
+.foot-links .ic{width:14px;height:14px}
+.foot-bot{border-top:1px solid color-mix(in srgb,var(--border) 40%,transparent);display:flex;flex-direction:column;align-items:center;gap:.4rem;padding-top:.75rem;padding-bottom:.75rem;font-size:11px;color:color-mix(in srgb,var(--muted-foreground) 70%,transparent)}
+.foot-bot small{font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:.3em;color:color-mix(in srgb,var(--muted-foreground) 55%,transparent)}
+@media(min-width:640px){.foot-bot{flex-direction:row;justify-content:space-between}}
+
+
+/* ── Join-channel popup ── */
+#gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}}
+.gate-box{width:100%;max-width:24rem;border-radius:1.5rem;padding:1.75rem;text-align:center;background:var(--card);border:1px solid var(--border);box-shadow:0 30px 70px -20px rgba(0,0,0,.8);animation:rise .5s var(--ease) both}
+.gate-ic{width:3.5rem;height:3.5rem;margin:0 auto 1rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.1);color:#25d366}
+.gate-box h2{font-size:1.25rem;font-weight:700}
+.gate-box p{margin:.5rem 0 1.5rem;font-size:14px;line-height:1.6;color:var(--muted-foreground)}
+.gate-box .btn{margin-top:.6rem}
+.btn-g{background:#25d366;color:#052e16;box-shadow:0 8px 24px -8px rgba(37,211,102,.5)}
+.btn-g:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#bg .star,#bg .orbit{animation:none!important}}
+/* ── High-contrast PRIME GHOST verification screen ── */
+.pg-gate-view{min-height:calc(100dvh - 9rem);display:flex;align-items:center;justify-content:center;padding:1.25rem 1rem 2.5rem}
+.pg-gate-card{width:100%;max-width:620px;margin:1rem auto;padding:clamp(1.15rem,4vw,2rem);border-radius:1.8rem;background:#fbfbfd;color:#171923;border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 80px rgba(0,0,0,.35);text-align:left;overflow:hidden}
+.pg-gate-head{text-align:center;padding:.25rem .25rem 1.25rem}
+.pg-gate-logo{width:3.7rem;height:3.7rem;margin:0 auto .85rem;display:grid;place-items:center;border-radius:1.1rem;background:#eef3fb;color:#356da8;border:1px solid #d9e5f4}
+.pg-gate-logo .ic{width:1.8rem;height:1.8rem}
+.pg-gate-brand{font-size:11px;font-weight:800;letter-spacing:.25em;color:#3475ad;margin-bottom:.55rem}
+.pg-gate-brand span{color:#7a68b3}
+.pg-gate-head h1{font-size:clamp(1.65rem,6vw,2.15rem);line-height:1.15;letter-spacing:-.045em;color:#171923;font-weight:800}
+.pg-gate-lead{margin:.55rem auto 0;max-width:28rem;color:#555d6b;font-size:14px;line-height:1.55}
+.pg-gate-info{display:flex;gap:.85rem;padding:1rem;border:1px solid #e4e7ed;background:#f5f7fb;border-radius:1.15rem;margin:.25rem 0 1.25rem}
+.pg-gate-info-icon{width:2.4rem;height:2.4rem;flex:none;display:grid;place-items:center;border-radius:.75rem;background:#e8eef8;color:#386fa8}
+.pg-gate-info-icon .ic{width:1.2rem;height:1.2rem}
+.pg-gate-info h2,.pg-gate-how h2{font-size:15px;font-weight:750;color:#202431;margin:0 0 .25rem}
+.pg-gate-info p{font-size:13px;line-height:1.65;color:#535c6c;margin:0}
+.pg-gate-how>h2{margin:0 0 .7rem;color:#697080;font-size:13px;font-weight:700}
+.pg-gate-step{display:flex;align-items:flex-start;gap:.8rem;padding:.85rem .9rem;border:1px solid #e5e7ec;background:#fff;border-radius:1rem;margin-top:.55rem}
+.pg-gate-step b{width:1.8rem;height:1.8rem;flex:none;display:grid;place-items:center;border:1px solid #dfe3ea;background:#f6f7f9;border-radius:.55rem;color:#343b49;font-size:13px}
+.pg-gate-step p{font-size:13px;line-height:1.6;color:#535b69;margin:0;padding-top:.05rem}
+.pg-gate-step strong{color:#202431;font-weight:750}
+.pg-gate-footer{margin-top:1.15rem;text-align:center}
+.pg-gate-secure{display:flex;justify-content:center;align-items:center;gap:.4rem;color:#667080;font-size:12px;margin-bottom:.75rem}
+.pg-gate-secure .ic{width:14px;height:14px;color:#4d80b5}
+.pg-gate-button{width:100%;min-height:3.35rem;padding:.8rem 1rem;border-radius:999px;display:flex;justify-content:center;align-items:center;gap:.65rem;background:linear-gradient(110deg,#326da8,#547fb4);color:#fff;font-weight:750;font-size:15px;box-shadow:0 8px 20px rgba(55,105,160,.2);transition:transform .15s,opacity .15s}
+.pg-gate-button:active{transform:scale(.985)}
+.pg-gate-button:disabled{opacity:.65;cursor:wait}
+.pg-gate-button .ic{width:17px;height:17px}
+.pg-gate-msg{font-size:12px;color:#687181;margin:.7rem 0 0;line-height:1.5;min-height:1.2em}
+@media(max-width:380px){.pg-gate-card{padding:1rem;border-radius:1.35rem}.pg-gate-info{padding:.8rem}.pg-gate-step{padding:.75rem}}
+
+
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<div id="loader" role="status" aria-label="Loading PRIME GHOST">
+  <div class="ld-glow"></div><div class="ld-vig"></div>
+  <div class="ld-center">
+    <div class="ld-brand"><div class="ld-mono"><span class="mono-p">P</span></div><span class="ld-name">PRIME GHOST</span></div>
+    <div class="ld-word-wrap"><h1 class="ld-word prime-title" id="ldWord"></h1></div>
+    <div class="ld-rail">
+      <div class="ld-bar"><i id="ldBar"></i></div>
+      <div class="ld-row"><span id="ldLbl">PREPARING YOUR SPACE</span><b class="tabular-nums" id="ldCnt">000</b></div>
+    </div>
+  </div>
+</div>
+
+<header class="hdr"><div class="wrap hdr-in">
+  <div id="hdrL" style="display:flex;align-items:center;gap:.75rem;min-width:0"></div>
+  <div class="hdr-right">
+    <a class="iconbtn" href="#/search" aria-label="Search lectures" data-ic="search"></a>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle color theme"><span class="t-sun" data-ic="sun"></span><span class="t-moon" data-ic="moon"></span></button>
+  </div>
+</div></header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand">
+      <span class="brand-mono"><span class="mono-p">P</span></span>
+      <div><p class="brand-name prime-title">PRIME GHOST</p><p class="foot-tag">Learn · Explore · Master</p></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://t.me/InfinityMovieWorld" target="_blank" rel="noopener noreferrer"><span data-ic="send"></span>Telegram Channel</a>
+      <a href="https://t.me/HOT_CRIMINAL" target="_blank" rel="noopener noreferrer"><span data-ic="lifebuoy"></span>Support</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid color-mix(in srgb,var(--border) 40%,transparent)"><div class="wrap foot-bot" style="border:0">
+    <span>© <span id="yr"></span> PRIME GHOST</span><small>Made by PRIME GHOST</small>
+  </div></div>
+</footer>
+
+<noscript><div style="position:fixed;inset:0;z-index:200;background:#050607;color:#f5f5f5;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;font-family:sans-serif">PRIME GHOST needs JavaScript enabled to load the Rojgar With Ankit library.</div></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* ════════════════════════════ helpers ════════════════════════════ */
+const JSON_URL = './rwa_batches.json';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const str = v => typeof v === 'string' ? v.trim() : (typeof v === 'number' && isFinite(v) ? String(v) : '');
+const arr = v => Array.isArray(v) ? v : [];
+const isUrl = u => {   // http(s), protocol-relative or relative paths. Placeholders ("...") and other schemes (javascript:, data:) are rejected.
+  if (typeof u !== 'string') return false;
+  u = u.trim();
+  if (!u || /\s/.test(u) || /^\.+$/.test(u)) return false;
+  if (/^(https?:)?\/\/\S+$/i.test(u)) return true;
+  return !/^[a-z][a-z0-9+.\-]*:/i.test(u) && /[\w]/.test(u);
+};
+const fmtN = n => Number(n).toLocaleString('en-IN');
+const enc = encodeURIComponent;
+const tick = () => new Promise(r => setTimeout(r, 0));
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const plural = (n, w) => `${fmtN(n)} ${n === 1 ? w : (/(ch|sh|s|x)$/.test(w) ? w + 'es' : w + 's')}`;
+
+const ICONS = {
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  grad: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  nosearch: '<path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  lifebuoy: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>',
+  ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  video: '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
+  sort: '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>',
+  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'
+};
+const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const hydrateIcons = root => (root || document).querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic); el.removeAttribute('data-ic'); });
+
+/* ════════════════════════════ state ════════════════════════════ */
+const S = {
+  model: null,          // normalised view of rwa_batches.json (raw data is never altered)
+  loadError: null,
+  cleanups: [],         // run on every route change
+  cur: '',              // current hash
+  fwd: false,           // true when navigation came from a link click
+  list: null,           // primary progressive list of the current view
+  memo: new Map(),      // hash -> {y, n} for restoring position on back navigation
+  scanId: 0,
+  q: { home: '', search: '', batch: {} },
+  lf: {},               // lecture-list filter state per subject
+  hlsP: null,
+  accessGranted: false,
+  accessLoaded: false,
+  gateBusy: false
+};
+
+/* ════════════════════════════ data model ════════════════════════════ */
+function uniqKey(rawId, i, seen, prefix) {
+  const id = str(rawId);
+  let k = id || prefix + i;
+  if (seen.has(k)) k = k + '~' + i;
+  seen.add(k);
+  return k;
+}
+const hasVideo = l => { const v = l && l.videos; if (!Array.isArray(v)) return false; for (let i = 0; i < v.length; i++) if (v[i] && isUrl(v[i].url)) return true; return false; };
+const hasPdf = l => { const v = l && l.pdfs; if (!Array.isArray(v)) return false; for (let i = 0; i < v.length; i++) if (v[i] && isUrl(v[i].url)) return true; return false; };
+
+function buildModel(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.batches)) {
+    const keys = data && typeof data === 'object' ? Object.keys(data).slice(0, 8).join(', ') : typeof data;
+    throw new Error('The JSON loaded, but it has no "batches" array. Top-level keys found: ' + (keys || 'none') + '.');
+  }
+  const M = { meta: data, batches: [], byKey: new Map(), tot: { batches: 0, subjects: 0, lectures: 0, videos: 0, pdfs: 0 } };
+  const seenB = new Set();
+  data.batches.forEach((b, bi) => {
+    if (!b || typeof b !== 'object') return;
+    const bw = { raw: b, i: bi, key: uniqKey(b.id, bi, seenB, 'b'), name: str(b.name) || 'Untitled batch',
+      image: isUrl(b.image) ? b.image.trim() : '', subjects: [], sMap: new Map(), n: { subjects: 0, lectures: 0, videos: 0, pdfs: 0 } };
+    const seenS = new Set();
+    arr(b.subjects).forEach((s, si) => {
+      if (!s || typeof s !== 'object') return;
+      let L = arr(s.lectures);
+      if (!L.every(l => l && typeof l === 'object')) L = L.filter(l => l && typeof l === 'object');
+      const sw = { raw: s, i: si, key: uniqKey(s.id, si, seenS, 's'), name: str(s.name) || 'Untitled subject', lectures: L, bw, n: { videos: 0, pdfs: 0 }, _lk: null, _teachers: null };
+      for (let i = 0; i < L.length; i++) { if (hasVideo(L[i])) sw.n.videos++; if (hasPdf(L[i])) sw.n.pdfs++; }
+      bw.subjects.push(sw); bw.sMap.set(sw.key, sw);
+      bw.n.lectures += L.length; bw.n.videos += sw.n.videos; bw.n.pdfs += sw.n.pdfs;
+    });
+    bw.n.subjects = bw.subjects.length;
+    M.batches.push(bw); M.byKey.set(bw.key, bw);
+    M.tot.subjects += bw.n.subjects; M.tot.lectures += bw.n.lectures; M.tot.videos += bw.n.videos; M.tot.pdfs += bw.n.pdfs;
+  });
+  M.tot.batches = M.batches.length;
+  return M;
+}
+
+/** lecture keys (unique within a subject) — built lazily, once per subject */
+function lecKeys(sw) {
+  if (sw._lk) return sw._lk;
+  const seen = new Set(), keys = [], map = new Map();
+  sw.lectures.forEach((l, i) => { const k = uniqKey(l.id, i, seen, '#'); keys.push(k); map.set(k, i); });
+  return (sw._lk = { keys, map });
+}
+function teachersOf(sw) {
+  if (sw._teachers) return sw._teachers;
+  const set = new Set();
+  for (let i = 0; i < sw.lectures.length; i++) { const t = str(sw.lectures[i].teacher); if (t) set.add(t); }
+  return (sw._teachers = Array.from(set).sort((a, b) => a.localeCompare(b)));
+}
+const qNum = q => { const m = /(\d{3,4})/.exec(q); return m ? +m[1] : -1; };
+function detectFmt(f, url) {
+  f = str(f).toLowerCase();
+  if (f === 'm3u8' || f === 'hls') return 'hls';
+  if (f === 'mp4') return 'mp4';
+  if (/\.m3u8(\?|#|$)/i.test(url)) return 'hls';
+  if (/\.mp4(\?|#|$)/i.test(url)) return 'mp4';
+  return f || 'mp4';
+}
+/** Only real, valid video variants — never fabricated. */
+function getVideos(l) {
+  const out = [];
+  arr(l.videos).forEach((v, i) => {
+    if (!v || !isUrl(v.url)) return;
+    const url = v.url.trim();
+    out.push({ quality: str(v.quality) || 'Default', url, format: detectFmt(v.format, url), order: i });
+  });
+  out.sort((a, b) => (qNum(b.quality) - qNum(a.quality)) || (a.order - b.order));
+  const seen = {};
+  out.forEach(v => { const k = v.quality.toLowerCase(); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) v.label = v.quality + ' (' + seen[k] + ')'; else v.label = v.quality; });
+  return out;
+}
+function getPdfs(l) {
+  const out = [];
+  arr(l.pdfs).forEach((p, i) => { if (!p || !isUrl(p.url)) return; out.push({ title: str(p.title), url: p.url.trim() }); });
+  out.forEach((p, i) => { if (!p.title) p.title = out.length > 1 ? 'PDF ' + (i + 1) : 'PDF Notes'; });
+  return out;
+}
+function pickDefaultQuality(vs) {
+  const pref = (lsGet('pg_q') || '').toLowerCase();
+  if (pref) { const i = vs.findIndex(v => v.quality.toLowerCase() === pref); if (i >= 0) return i; }
+  // closest at-or-below 720p, otherwise the lowest available (mobile friendly default)
+  let best = -1;
+  vs.forEach((v, i) => { const n = qNum(v.quality); if (n > 0 && n <= 720 && (best < 0 || n > qNum(vs[best].quality))) best = i; });
+  if (best >= 0) return best;
+  let low = 0; vs.forEach((v, i) => { if (qNum(v.quality) > 0 && qNum(v.quality) < qNum(vs[low].quality)) low = i; });
+  return low;
+}
+
+/* ════════════════════════════ routing ════════════════════════════ */
+const hB = b => '#/b/' + enc(b.key);
+const hS = (b, s) => hB(b) + '/s/' + enc(s.key);
+const hL = (b, s, i) => hS(b, s) + '/l/' + enc(lecKeys(s).keys[i]);
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+  return parts;
+}
+
+/* ════════════════════════════ shared UI ════════════════════════════ */
+function setHeader(back, title) {
+  const el = $('#hdrL');
+  if (back) {
+    el.innerHTML = `<a class="iconbtn" href="${back}" data-back="1" aria-label="Go back">${ic('back')}</a><span class="hdr-title prime-title">${esc(title || '')}</span>`;
+  } else {
+    el.innerHTML = `<a class="brand" href="#/" aria-label="PRIME GHOST home"><span class="brand-mono"><span class="mono-p">P</span></span><span class="brand-name prime-title">PRIME GHOST<small>ROJGAR WITH ANKIT</small></span></a>`;
+  }
+}
+function stateBox(o) {
+  return `<div class="state glass-card"><div class="state-ic ${o.err ? 'err' : ''}">${ic(o.icon || (o.err ? 'warn' : 'nosearch'))}</div>
+    <div><h3 class="prime-title">${esc(o.title)}</h3><p style="margin-top:.4rem">${o.html || esc(o.msg || '')}</p></div>${o.actions ? `<div class="acts">${o.actions}</div>` : ''}</div>`;
+}
+const homeBtn = `<a class="btn btn-r" href="#/">${ic('home')}Back to batches</a>`;
+const searchBox = (id, ph, val) => `<label class="search">${ic('search')}<input id="${id}" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ph)}" value="${esc(val || '')}"><button class="clear" type="button" aria-label="Clear search" ${val ? '' : 'hidden'}>${ic('x')}</button></label>`;
+function wireSearch(id, onInput, delay) {
+  const input = $('#' + id), clear = input.parentElement.querySelector('.clear');
+  let t = 0;
+  const fire = () => { clear.hidden = !input.value; onInput(input.value); };
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(fire, delay || 0); });
+  clear.addEventListener('click', () => { input.value = ''; fire(); input.focus(); });
+  S.cleanups.push(() => clearTimeout(t));
+  return input;
+}
+const tokens = q => q.toLowerCase().split(/\s+/).filter(Boolean);
+const matchTokens = (hay, toks) => { for (let i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) < 0) return false; return true; };
+
+/** Progressive renderer: renders in chunks, never caps the total. */
+class PList {
+  constructor(box, foot, fn, chunk) {
+    this.box = box; this.foot = foot; this.fn = fn; this.chunk = chunk || 30; this.n = 0; this.total = 0; this.vis = false;
+    this.sent = document.createElement('div'); this.sent.className = 'sentinel';
+    this.btn = document.createElement('button'); this.btn.className = 'more-btn'; this.btn.type = 'button'; this.btn.hidden = true;
+    this.btn.addEventListener('click', () => this.more());
+    foot.textContent = ''; foot.append(this.sent, this.btn);
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(es => { this.vis = es[es.length - 1].isIntersecting; if (this.vis) this.more(); }, { rootMargin: '800px 0px' });
+      this.io.observe(this.sent);
+    }
+  }
+  set(total, startN) { this.box.textContent = ''; this.n = 0; this.total = total; if (total) this.more(Math.max(startN || 0, this.chunk)); else this.label(); }
+  grow(total) { this.total = total; if (this.n < this.chunk || this.vis) this.more(); else this.label(); }
+  more(upTo) {
+    if (this.n >= this.total) { this.label(); return; }
+    const restore = !!upTo, start = this.n, end = Math.min(upTo || start + this.chunk, this.total);
+    let h = '';
+    for (let i = start; i < end; i++) h += this.fn(i, restore ? 0 : Math.min(i - start, 12) * 0.035);
+    this.box.insertAdjacentHTML('beforeend', h);
+    this.n = end; this.label();
+    if (this.io) { this.io.unobserve(this.sent); this.io.observe(this.sent); }
+  }
+  label() { const r = this.total - this.n; this.btn.hidden = r <= 0; if (r > 0) this.btn.textContent = `Show more · ${fmtN(r)} remaining`; }
+  destroy() { if (this.io) this.io.disconnect(); }
+}
+function mkList(box, foot, fn, chunk) { const l = new PList(box, foot, fn, chunk); S.cleanups.push(() => l.destroy()); return l; }
+
+function countUp(el, to) {
+  if (!el) return;
+  if (to < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmtN(to); return; }
+  const t0 = performance.now(), D = 900;
+  const step = now => { const p = Math.min((now - t0) / D, 1); el.textContent = fmtN(Math.round((1 - Math.pow(1 - p, 3)) * to)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function parseUpdated(v) {
+  if (v == null || v === '') return null;
+  let d = null;
+  if (typeof v === 'number') d = new Date(v < 1e12 ? v * 1000 : v);
+  else if (typeof v === 'string') { const s = v.trim(); if (!s || /^\.+$/.test(s)) return null; d = new Date(s); }
+  return d && !isNaN(d) ? d : null;
+}
+function relTime(d) {
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  if (days < 0) return 'just now';
+  if (days === 0) { const h = Math.floor((Date.now() - d.getTime()) / 3600000); return h < 1 ? 'just now' : h + 'h ago'; }
+  if (days === 1) return 'yesterday';
+  if (days < 30) return days + ' days ago';
+  if (days < 365) return Math.floor(days / 30) + ' mo ago';
+  return Math.floor(days / 365) + ' y ago';
+}
+
+/* ───── cards ───── */
+const fbThumb = g => `<div class="thumb-fb g${g}">${ic('grad')}</div>`;
+function thumb(b, g, extra) {
+  return `<div class="thumb">${b.image ? `<img src="${esc(b.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-g="${g}">` : fbThumb(g)}${extra || ''}</div>`;
+}
+function batchCard(b, i, d) {
+  const g = i % 3;
+  return `<a class="card prime-sheen glass-card rise" style="--d:${d}s" href="${hB(b)}">
+    ${thumb(b, g, `<span class="pill-on-img">${plural(b.n.lectures, 'lecture')}</span>`)}
+    <div class="card-body"><h3 class="card-title prime-title clamp2">${esc(b.name)}</h3>
+    <div class="meta"><span>${ic('layers')}${plural(b.n.subjects, 'subject')}</span>${b.n.videos ? `<span>${ic('play')}${fmtN(b.n.videos)} videos</span>` : ''}${b.n.pdfs ? `<span>${ic('file')}${fmtN(b.n.pdfs)} PDFs</span>` : ''}</div></div></a>`;
+}
+function subjectCard(b, s, d) {
+  return `<a class="card sub prime-sheen glass-card rise" style="--d:${d}s" href="${hS(b, s)}">
+    <div class="sub-top"><span class="sub-ic">${ic('layers')}</span><span class="tag">${plural(s.lectures.length, 'lecture')}</span></div>
+    <h3 class="prime-title cap">${esc(s.name)}</h3>
+    ${(s.n.videos || s.n.pdfs) ? `<div class="meta">${s.n.videos ? `<span>${ic('play')}${fmtN(s.n.videos)} videos</span>` : ''}${s.n.pdfs ? `<span>${ic('file')}${fmtN(s.n.pdfs)} PDFs</span>` : ''}</div>` : ''}
+    <span class="go">Explore lectures ${ic('right')}</span></a>`;
+}
+function lecCard(b, s, i, d, ctx) {
+  const l = s.lectures[i];
+  const title = str(l.title) || 'Untitled lecture', teacher = str(l.teacher);
+  const vs = hasVideo(l) ? getVideos(l) : [], np = hasPdf(l) ? getPdfs(l).length : 0;
+  const num = String(i + 1);
+  return `<a class="lec prime-sheen glass-card rise" style="--d:${d}s" href="${hL(b, s, i)}">
+    <span class="lec-n${num.length > 3 ? ' big' : ''}" title="Lecture ${num}">${num}</span>
+    <div class="lec-b">${ctx ? `<div class="lec-ctx">${esc(b.name)} › <span class="cap">${esc(s.name)}</span></div>` : ''}
+      <h3 class="lec-t">${esc(title)}</h3>
+      <div class="lec-m">${teacher ? `<span class="lec-teacher">${ic('user')}${esc(teacher)}</span>` : ''}
+        ${vs.length ? `<span class="bdg v">${ic('play')}Video${vs.length > 1 ? ' · ' + vs.map(v => esc(v.quality)).join(' / ') : (vs[0].quality !== 'Default' ? ' · ' + esc(vs[0].quality) : '')}</span>` : `<span class="bdg off">No video</span>`}
+        ${np ? `<span class="bdg p">${ic('file')}PDF${np > 1 ? ' ×' + np : ''}</span>` : ''}</div></div>
+    <span class="lec-go">${ic('right')}</span></a>`;
+}
+function skeletonGrid(n) {
+  return `<div class="grid">${Array.from({ length: n }, (_, i) => `<div class="sk-card glass-card" style="opacity:${1 - i * .08}"><div class="sk" style="aspect-ratio:16/9"></div><div class="b"><div class="sk" style="height:16px;width:75%"></div><div class="sk" style="height:12px;width:100%"></div><div class="sk" style="height:12px;width:60%"></div></div></div>`).join('')}</div>`;
+}
+
+/* ───── lecture search across the JSON (time-sliced so the UI never freezes) ───── */
+async function scanLectures(batches, q, flags, sink) {
+  const id = ++S.scanId, toks = tokens(q);
+  if (!toks.length) { sink.done(0, true); return; }
+  let t0 = performance.now(), c = 0, buf = [], total = 0;
+  for (let bi = 0; bi < batches.length; bi++) {
+    const bw = batches[bi];
+    for (let si = 0; si < bw.subjects.length; si++) {
+      const sw = bw.subjects[si], L = sw.lectures;
+      for (let i = 0; i < L.length; i++) {
+        const l = L[i];
+        if ((flags.v && !hasVideo(l)) || (flags.p && !hasPdf(l))) continue;
+        const hay = ((typeof l.title === 'string' ? l.title : '') + ' ' + (typeof l.teacher === 'string' ? l.teacher : '')).toLowerCase();
+        if (matchTokens(hay, toks)) { buf.push({ bw, sw, i }); total++; }
+        if ((++c & 255) === 0 && performance.now() - t0 > 12) {
+          if (buf.length) sink.add(buf.splice(0), total);
+          await tick();
+          if (id !== S.scanId) return;
+          t0 = performance.now();
+        }
+      }
+    }
+  }
+  if (id !== S.scanId) return;
+  if (buf.length) sink.add(buf, total);
+  sink.done(total);
+}
+/** Wires a result list fed by scanLectures. */
+function makeLectureResults(listEl, footEl, statusEl) {
+  let items = [];
+  const L = mkList(listEl, footEl, (k, d) => { const r = items[k]; return lecCard(r.bw, r.sw, r.i, d, true); }, 30);
+  return {
+    reset() { items = []; L.set(0); },
+    sink: {
+      add(chunk, total) { items.push(...chunk); L.grow(items.length); statusEl.innerHTML = `<span class="dots" style="transform:scale(.6)"><i></i><i></i><i></i></span>${plural(total, 'lecture')} found · searching…`; },
+      done(total, empty) {
+        if (empty) { statusEl.textContent = ''; return; }
+        statusEl.textContent = total ? `${plural(total, 'lecture')} found` : '';
+        if (!total) listEl.innerHTML = stateBox({ title: 'No lectures found', msg: 'Try a different lecture title or teacher name, or remove the Video / PDF filter.' });
+      }
+    }
+  };
+}
+
+/* ════════════════════════════ views ════════════════════════════ */
+function viewHome(root) {
+  const M = S.model, T = M.tot;
+  setHeader(null);
+  const up = parseUpdated(M.meta.lastUpdated);
+  const upTxt = up ? up.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  root.innerHTML = `<div class="view">
+    <section class="hero">
+      <p class="eyebrow">Rojgar With Ankit</p>
+      <h1 class="prime-title text-gradient-prime hero-title">PRIME GHOST</h1>
+      <p class="hero-sub">Every batch, subject, lecture and note from Rojgar With Ankit — organised in one calm, distraction-free place.</p>
+      <div class="hero-line"><div class="hairline"></div>Learn · Explore · Master<div class="hairline"></div></div>
+    </section>
+    <section class="stats" aria-label="Library overview">
+      <div class="stat glass-card rise" style="--d:.1s"><div class="stat-n prime-title" data-cu="${T.batches}">0</div><div class="stat-l">Batches</div></div>
+      <div class="stat glass-card rise" style="--d:.16s"><div class="stat-n prime-title" data-cu="${T.subjects}">0</div><div class="stat-l">Subjects</div></div>
+      <div class="stat glass-card rise" style="--d:.22s"><div class="stat-n prime-title" data-cu="${T.lectures}">0</div><div class="stat-l">Lectures</div></div>
+      <div class="stat glass-card rise" style="--d:.28s">${up ? `<div class="stat-n stat-d prime-title">${esc(relTime(up))}</div><div class="stat-l">Last updated</div><div class="stat-s">${esc(upTxt)}</div>`
+        : `<div class="stat-n prime-title" data-cu="${T.pdfs}">0</div><div class="stat-l">PDF notes</div>`}</div>
+    </section>
+    <section aria-label="Batches">
+      <div class="sec-head"><div><h2 class="prime-title">Choose your batch</h2><p id="hCount"></p></div></div>
+      ${searchBox('hq', 'Search batches…', S.q.home)}
+      <div class="grid" id="hGrid"></div><div id="hFoot"></div>
+    </section></div>`;
+  root.querySelectorAll('[data-cu]').forEach(el => countUp(el, +el.dataset.cu));
+  const grid = $('#hGrid'), foot = $('#hFoot'), count = $('#hCount');
+  let shown = [];
+  const m = S.restore ? S.memo.get(S.cur) : null;
+  const L = mkList(grid, foot, (k, d) => batchCard(shown[k], k, d), 18);
+  S.list = L;
+  const apply = (q, startN) => {
+    S.q.home = q; const toks = tokens(q);
+    shown = toks.length ? M.batches.filter(b => matchTokens(b.name.toLowerCase(), toks)) : M.batches;
+    count.textContent = toks.length ? `${plural(shown.length, 'batch')} match “${q.trim()}” of ${fmtN(T.batches)}` : `${plural(T.batches, 'batch')} available`;
+    if (!shown.length) { L.set(0); grid.innerHTML = stateBox(T.batches ? { title: 'No batches found', msg: 'No batch name matches your search. Try fewer words.' } : { icon: 'book', title: 'No batches yet', msg: 'rwa_batches.json does not contain any batches.' }); return; }
+    L.set(shown.length, startN);
+  };
+  wireSearch('hq', q => apply(q), 60);
+  apply(S.q.home, m ? m.n : 0);
+}
+
+function viewBatch(root, bw) {
+  setHeader('#/', bw.name);
+  const st = S.q.batch[bw.key] || (S.q.batch[bw.key] = { q: '', v: false, p: false });
+  root.innerHTML = `<div class="view">
+    <section class="bhero glass-card rise">
+      ${thumb(bw, bw.i % 3)}
+      <div class="bhero-b">
+        <p class="eyebrow">Batch</p><h1 class="prime-title">${esc(bw.name)}</h1>
+        <div class="chips">
+          <span class="info-chip">${ic('layers')}${plural(bw.n.subjects, 'subject')}</span>
+          <span class="info-chip">${ic('book')}${plural(bw.n.lectures, 'lecture')}</span>
+          ${bw.n.videos ? `<span class="info-chip">${ic('play')}${fmtN(bw.n.videos)} with video</span>` : ''}
+          ${bw.n.pdfs ? `<span class="info-chip">${ic('file')}${fmtN(bw.n.pdfs)} with PDF</span>` : ''}
+        </div></div></section>
+    <div style="margin-top:1.75rem">${searchBox('bq', 'Search subjects, lectures or teachers…', st.q)}
+      <div class="controls"><button class="chip" id="bv" aria-pressed="${st.v}">${ic('play')}Has video</button><button class="chip" id="bp" aria-pressed="${st.p}">${ic('file')}Has PDF</button></div></div>
+    <div id="subSec"><div class="block-title">${ic('layers')}Subjects<em id="subCount"></em></div><div class="grid" id="subGrid"></div><div id="subFoot"></div></div>
+    <div id="lecSec" hidden><div class="block-title">${ic('play')}Lectures</div><div class="status" id="lecStatus"></div><div class="list two" id="lecList"></div><div id="lecFoot"></div></div></div>`;
+  const subGrid = $('#subGrid'), subCount = $('#subCount');
+  let subs = [];
+  const SL = mkList(subGrid, $('#subFoot'), (k, d) => subjectCard(bw, subs[k], d), 24);
+  S.list = SL;
+  const LR = makeLectureResults($('#lecList'), $('#lecFoot'), $('#lecStatus'));
+  const m = S.restore ? S.memo.get(S.cur) : null;
+  const run = startN => {
+    const toks = tokens(st.q), flt = st.v || st.p;
+    subs = bw.subjects.filter(s => (!toks.length || matchTokens(s.name.toLowerCase(), toks)) && (!st.v || s.n.videos) && (!st.p || s.n.pdfs));
+    subCount.textContent = (toks.length || flt) ? `${fmtN(subs.length)} of ${fmtN(bw.n.subjects)}` : '';
+    if (!subs.length) { SL.set(0); subGrid.innerHTML = stateBox(bw.n.subjects ? { title: 'No matching subjects', msg: toks.length ? 'No subject name matches. Matching lectures (if any) appear below.' : 'No subject in this batch matches the filter.' } : { icon: 'layers', title: 'No subjects yet', msg: 'This batch has no subjects in rwa_batches.json yet.' }); }
+    else SL.set(subs.length, startN);
+    const sec = $('#lecSec');
+    if (toks.length) { sec.hidden = false; LR.reset(); scanLectures([bw], st.q, st, LR.sink); }
+    else { sec.hidden = true; S.scanId++; }
+  };
+  wireSearch('bq', q => { st.q = q; run(); }, 200);
+  const tog = (id, key) => $('#' + id).addEventListener('click', e => { st[key] = !st[key]; e.currentTarget.setAttribute('aria-pressed', st[key]); run(); });
+  tog('bv', 'v'); tog('bp', 'p');
+  run(m ? m.n : 0);
+}
+
+function viewSubject(root, bw, sw) {
+  setHeader(hB(bw), sw.name);
+  const fk = bw.key + '\u0001' + sw.key;
+  const f = S.lf[fk] || (S.lf[fk] = { q: '', t: '', v: false, p: false, desc: false });
+  const teachers = teachersOf(sw), total = sw.lectures.length;
+  root.innerHTML = `<div class="view">
+    <section class="glass-card rise" style="border-radius:1.5rem;padding:1.25rem 1.5rem">
+      <div class="crumbs"><a href="#/">Batches</a>${ic('right')}<a href="${hB(bw)}">${esc(bw.name)}</a></div>
+      <h1 class="prime-title cap" style="margin-top:.6rem;font-size:1.6rem;font-weight:700;line-height:1.2;word-break:break-word">${esc(sw.name)}</h1>
+      <div class="chips" style="margin-top:.75rem">
+        <span class="info-chip">${ic('book')}${plural(total, 'lecture')}</span>
+        ${sw.n.videos ? `<span class="info-chip">${ic('play')}${fmtN(sw.n.videos)} with video</span>` : ''}
+        ${sw.n.pdfs ? `<span class="info-chip">${ic('file')}${fmtN(sw.n.pdfs)} with PDF</span>` : ''}
+        ${teachers.length ? `<span class="info-chip">${ic('user')}${plural(teachers.length, 'teacher')}</span>` : ''}</div></section>
+    <div style="margin-top:1.5rem">${searchBox('lq', 'Search lecture title or teacher…', f.q)}
+      <div class="controls">
+        <button class="chip" id="lv" aria-pressed="${f.v}">${ic('play')}Has video</button>
+        <button class="chip" id="lp" aria-pressed="${f.p}">${ic('file')}Has PDF</button>
+        ${teachers.length > 1 ? `<select class="chip" id="lt" aria-label="Filter by teacher"><option value="">All teachers</option>${teachers.map(t => `<option value="${esc(t)}"${t === f.t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
+        <button class="chip" id="ld" aria-pressed="${f.desc}" title="Reverse order">${ic('sort')}<span id="ldTxt"></span></button>
+      </div></div>
+    <div class="status" id="lStatus"></div>
+    <div class="list two" id="lList"></div><div id="lFoot"></div></div>`;
+  const box = $('#lList'), status = $('#lStatus');
+  let idx = [];
+  const L = mkList(box, $('#lFoot'), (k, d) => lecCard(bw, sw, idx[k], d, false), 30);
+  S.list = L;
+  const m = S.restore ? S.memo.get(S.cur) : null;
+  const run = startN => {
+    const toks = tokens(f.q); idx = [];
+    for (let i = 0; i < total; i++) {
+      const l = sw.lectures[i];
+      if (f.v && !hasVideo(l)) continue;
+      if (f.p && !hasPdf(l)) continue;
+      if (f.t && str(l.teacher) !== f.t) continue;
+      if (toks.length && !matchTokens(((typeof l.title === 'string' ? l.title : '') + ' ' + (typeof l.teacher === 'string' ? l.teacher : '')).toLowerCase(), toks)) continue;
+      idx.push(i);
+    }
+    if (f.desc) idx.reverse();
+    $('#ldTxt').textContent = f.desc ? 'Newest first' : 'Oldest first';
+    const filtered = toks.length || f.v || f.p || f.t;
+    status.textContent = filtered ? `${fmtN(idx.length)} of ${fmtN(total)} lectures` : `${plural(total, 'lecture')}`;
+    if (!idx.length) {
+      L.set(0);
+      box.innerHTML = stateBox(total ? { title: 'No lectures found', msg: 'Nothing matches the current search or filters.', actions: `<button class="btn btn-r" id="rst">Reset filters</button>` } : { icon: 'play', title: 'No lectures yet', msg: 'This subject has no lectures in rwa_batches.json yet.' });
+      const r = $('#rst'); if (r) r.addEventListener('click', () => { Object.assign(f, { q: '', t: '', v: false, p: false }); viewSubject(root, bw, sw); });
+      return;
+    }
+    L.set(idx.length, startN);
+  };
+  wireSearch('lq', q => { f.q = q; run(); }, 120);
+  const tog = (id, key) => $('#' + id).addEventListener('click', e => { f[key] = !f[key]; e.currentTarget.setAttribute('aria-pressed', f[key]); run(); });
+  tog('lv', 'v'); tog('lp', 'p'); tog('ld', 'desc');
+  const sel = $('#lt'); if (sel) sel.addEventListener('change', () => { f.t = sel.value; run(); });
+  run(m ? m.n : 0);
+}
+
+/* ───── global search ───── */
+function viewSearch(root, qFromHash) {
+  setHeader('#/', 'Search');
+  const st = S.q.gs || (S.q.gs = { q: '', v: false, p: false });
+  if (qFromHash != null) st.q = qFromHash;
+  const M = S.model;
+  root.innerHTML = `<div class="view">
+    <div class="sec-head"><div><p class="eyebrow">Search</p><h2 class="prime-title" style="margin-top:.4rem;font-size:1.6rem;font-weight:700">Find any lecture</h2><p>Search ${fmtN(M.tot.lectures)} lectures by title or teacher across ${plural(M.tot.batches, 'batch')}.</p></div></div>
+    ${searchBox('gq', 'Lecture title, teacher or batch name…', st.q)}
+    <div class="controls"><button class="chip" id="gv" aria-pressed="${st.v}">${ic('play')}Has video</button><button class="chip" id="gp" aria-pressed="${st.p}">${ic('file')}Has PDF</button></div>
+    <div id="gBatches"></div>
+    <div id="gLec" hidden><div class="block-title">${ic('play')}Lectures</div><div class="status" id="gStatus"></div><div class="list two" id="gList"></div><div id="gFoot"></div></div>
+    <div id="gHint"></div></div>`;
+  const LR = makeLectureResults($('#gList'), $('#gFoot'), $('#gStatus'));
+  const run = () => {
+    const q = st.q, toks = tokens(q);
+    history.replaceState(null, '', '#/search' + (q.trim() ? '/' + enc(q) : ''));
+    S.cur = location.hash;
+    const bm = toks.length ? M.batches.filter(b => matchTokens(b.name.toLowerCase(), toks)) : [];
+    $('#gBatches').innerHTML = bm.length ? `<div class="block-title">${ic('grad')}Batches<em>${fmtN(bm.length)}</em></div><div class="grid">${bm.slice(0, 6).map((b, i) => batchCard(b, i, 0)).join('')}</div>${bm.length > 6 ? `<p class="status" style="margin-top:.75rem">Showing 6 of ${fmtN(bm.length)} matching batches — refine your search or browse them on the home page.</p>` : ''}` : '';
+    if (!toks.length) { S.scanId++; $('#gLec').hidden = true; $('#gHint').innerHTML = stateBox({ icon: 'search', title: 'Start typing to search', msg: 'Results are found directly from the Rojgar With Ankit data and update as you type.' }); return; }
+    $('#gHint').innerHTML = ''; $('#gLec').hidden = false; LR.reset();
+    scanLectures(M.batches, q, st, LR.sink);
+  };
+  const input = wireSearch('gq', q => { st.q = q; run(); }, 220);
+  const tog = (id, key) => $('#' + id).addEventListener('click', e => { st[key] = !st[key]; e.currentTarget.setAttribute('aria-pressed', st[key]); run(); });
+  tog('gv', 'v'); tog('gp', 'p');
+  run();
+  if (!st.q) setTimeout(() => input.focus(), 50);
+}
+
+/* ───── player ───── */
+function loadHls() {
+  if (window.Hls) return Promise.resolve();
+  if (S.hlsP) return S.hlsP;
+  S.hlsP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+    s.onload = res; s.onerror = () => { S.hlsP = null; rej(new Error('hls-load')); };
+    document.head.appendChild(s);
+  });
+  return S.hlsP;
+}
+const MEDIA_ERR = { 1: 'Playback was interrupted.', 2: 'A network error stopped the video from loading. The link may be unavailable or blocked.', 3: 'The video could not be decoded.', 4: 'This video link is unavailable or the format is not supported by your browser.' };
+
+function viewPlayer(root, bw, sw, li) {
+  const l = sw.lectures[li];
+  const title = str(l.title) || 'Untitled lecture', teacher = str(l.teacher);
+  const vs = hasVideo(l) ? getVideos(l) : [], pdfs = hasPdf(l) ? getPdfs(l) : [];
+  setHeader(hS(bw, sw), sw.name);
+  const prev = li > 0 ? li - 1 : -1, next = li < sw.lectures.length - 1 ? li + 1 : -1;
+  const navTitle = i => str(sw.lectures[i].title) || 'Lecture ' + (i + 1);
+  root.innerHTML = `<div class="view pwrap">
+    <div class="player rise" id="player">
+      ${vs.length ? `<video id="vid" controls playsinline preload="metadata"></video><div class="p-ov clear" id="pLoad" hidden><div class="dots"><i></i><i></i><i></i></div></div><div class="p-ov" id="pErr" hidden></div>`
+        : `<div class="p-ov"><div class="p-ic nov">${ic('video')}</div><div><h3 class="prime-title">No video available</h3><p style="margin-top:.4rem">This lecture has no playable video link in the library${pdfs.length ? ' — its notes are available below.' : '.'}</p></div></div>`}
+    </div>
+    <section class="pinfo glass-card rise" style="--d:.08s">
+      <div class="crumbs"><a href="${hB(bw)}">${esc(bw.name)}</a>${ic('right')}<a href="${hS(bw, sw)}" class="cap">${esc(sw.name)}</a></div>
+      <p class="eyebrow" style="margin-top:.9rem">Lecture ${li + 1} of ${fmtN(sw.lectures.length)}</p>
+      <h1 class="prime-title">${esc(title)}</h1>
+      ${teacher ? `<p class="pteacher">${ic('user')}${esc(teacher)}</p>` : ''}
+      ${vs.length ? `<div class="prow"><span class="lbl">Quality</span><div class="chips" style="margin:0" id="qChips">${vs.map((v, i) => `<button class="chip" data-q="${i}" aria-pressed="false">${esc(v.label)}</button>`).join('')}</div></div>
+      <div class="prow"><span class="lbl">Speed</span><div class="chips" style="margin:0" id="sChips">${[0.75, 1, 1.25, 1.5, 2].map(s => `<button class="chip" data-s="${s}" aria-pressed="${s === 1}">${s}×</button>`).join('')}</div></div>` : ''}
+      ${pdfs.length ? `<div class="prow"><span class="lbl">Notes</span><div class="pdfs">${pdfs.map(p => `<a class="btn btn-o" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ic('file')}<span>${esc(p.title)}</span>${ic('ext', 'ext')}</a>`).join('')}</div></div>` : ''}
+      <div class="pnav">
+        ${prev >= 0 ? `<a class="btn btn-o" href="${hL(bw, sw, prev)}" title="${esc(navTitle(prev))}">${ic('left')}<span>Lecture ${prev + 1}</span></a>` : `<span class="btn btn-o dis">${ic('left')}<span>Previous</span></span>`}
+        ${next >= 0 ? `<a class="btn btn-o" href="${hL(bw, sw, next)}" title="${esc(navTitle(next))}"><span>Lecture ${next + 1}</span>${ic('right')}</a>` : `<span class="btn btn-o dis"><span>Next</span>${ic('right')}</span>`}
+      </div>
+      ${vs.length ? `<p class="kbd">Space play/pause · ← → seek 10s · F fullscreen</p>` : ''}
+    </section></div>`;
+  if (!vs.length) return;
+
+  const vid = $('#vid'), pLoad = $('#pLoad'), pErr = $('#pErr');
+  let cur = -1, hls = null, rate = 1, token = 0;
+  const destroyHls = () => { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } };
+  const showErr = (msg, v) => {
+    pLoad.hidden = true; pErr.hidden = false;
+    pErr.innerHTML = `<div class="p-ic err">${ic('warn')}</div><div><h3 class="prime-title">Video unavailable</h3><p style="margin-top:.4rem">${esc(msg)}</p></div>
+      <div class="p-acts"><button class="btn btn-r" id="pRetry">${ic('refresh')}Retry</button><a class="btn btn-r" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${ic('ext')}Open video link</a></div>
+      ${vs.length > 1 ? `<p>Another quality may still work — pick one below.</p>` : ''}`;
+    $('#pRetry').addEventListener('click', () => select(cur, true));
+  };
+  const select = (i, keepPos) => {
+    const v = vs[i], my = ++token;
+    const resume = keepPos && cur === i ? vid.currentTime : (cur >= 0 && cur !== i ? vid.currentTime : 0);
+    const wasPlaying = cur >= 0 && !vid.paused && !vid.ended;
+    cur = i;
+    $('#qChips').querySelectorAll('.chip').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    lsSet('pg_q', v.quality);
+    pErr.hidden = true; pLoad.hidden = false;
+    destroyHls(); vid.removeAttribute('src'); vid.load();
+    const onMeta = () => { vid.removeEventListener('loadedmetadata', onMeta); if (my !== token) return; if (resume > 1) { try { vid.currentTime = resume; } catch (e) {} } vid.playbackRate = rate; };
+    vid.addEventListener('loadedmetadata', onMeta);
+    const go = () => { if (my !== token) return; const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+    if (v.format === 'hls') {
+      if (vid.canPlayType('application/vnd.apple.mpegurl')) { vid.src = v.url; if (wasPlaying || !resume) go(); }
+      else loadHls().then(() => {
+        if (my !== token) return;
+        if (!window.Hls || !window.Hls.isSupported()) return showErr('Your browser cannot play this streaming (HLS) video.', v);
+        hls = new window.Hls({ maxBufferLength: 30, enableWorker: true });
+        hls.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && my === token) showErr('The stream could not be loaded. The link may be unavailable or blocked.', v); });
+        hls.loadSource(v.url); hls.attachMedia(vid);
+        hls.on(window.Hls.Events.MANIFEST_PARSED, () => { if (wasPlaying || !resume) go(); });
+      }).catch(() => { if (my === token) showErr('The HLS player library could not be loaded. Check your connection and retry.', v); });
+    } else { vid.src = v.url; if (wasPlaying || !resume) go(); }
+  };
+  vid.addEventListener('waiting', () => { if (pErr.hidden) pLoad.hidden = false; });
+  vid.addEventListener('loadstart', () => { if (pErr.hidden) pLoad.hidden = false; });
+  ['canplay', 'playing', 'loadeddata'].forEach(ev => vid.addEventListener(ev, () => { pLoad.hidden = true; }));
+  vid.addEventListener('error', () => { if (!vid.getAttribute('src')) return; const e = vid.error; showErr(MEDIA_ERR[e && e.code] || 'The video could not be played.', vs[cur]); });
+  $('#qChips').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b && +b.dataset.q !== cur) select(+b.dataset.q); });
+  $('#sChips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; rate = +b.dataset.s; vid.playbackRate = rate; $('#sChips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); });
+  const onKey = e => {
+    if (e.target.closest && e.target.closest('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' && document.activeElement === document.body) { e.preventDefault(); vid.paused ? vid.play().catch(() => {}) : vid.pause(); }
+    else if (e.key === 'ArrowRight') { vid.currentTime = Math.min((vid.duration || 1e9), vid.currentTime + 10); }
+    else if (e.key === 'ArrowLeft') { vid.currentTime = Math.max(0, vid.currentTime - 10); }
+    else if (e.key === 'f' || e.key === 'F') { const p = $('#player'); if (document.fullscreenElement) document.exitFullscreen(); else if (p.requestFullscreen) p.requestFullscreen(); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); }
+  };
+  document.addEventListener('keydown', onKey);
+  S.cleanups.push(() => { token++; document.removeEventListener('keydown', onKey); destroyHls(); try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} });
+  select(pickDefaultQuality(vs));
+}
+
+
+/* ════════════════════════════ PRIME GHOST ACCESS GATE ════════════════════════════ */
+const isProtectedRoute = p => p[0] === 'b' && p[1] && p[2] === 's' && p[3];
+async function checkPrimeAccess() {
+  try {
+    const r = await fetch('/api/access', { credentials: 'include', cache: 'no-store' });
+    const j = await r.json(); return !!(r.ok && j && j.allowed);
+  } catch (_) { return false; }
+}
+function renderPrimeGate(root) {
+  setHeader('#/', 'Access verification');
+  root.innerHTML = `<div class="view pg-gate-view"><section class="pg-gate-card rise" aria-labelledby="pgGateTitle">
+    <div class="pg-gate-head">
+      <div class="pg-gate-logo">${ic('shield-check')}</div>
+      <p class="pg-gate-brand">PRIME GHOST <span>SECURITY</span></p>
+      <h1 id="pgGateTitle">Access Required</h1>
+      <p class="pg-gate-lead">Verify this device to open subjects, courses and lectures.</p>
+    </div>
+    <div class="pg-gate-info">
+      <div class="pg-gate-info-icon">${ic('lock')}</div>
+      <div><h2>Verification kyun zaroori hai?</h2><p>Batch list aur subject names free hain. Subject ke lectures, videos aur notes unlock karne ke liye ek baar verification complete karo.</p></div>
+    </div>
+    <div class="pg-gate-how">
+      <h2>3 simple steps</h2>
+      <div class="pg-gate-step"><b>1</b><p><strong>Verify Now</strong> dabao. Tumhara unique short link open hoga.</p></div>
+      <div class="pg-gate-step"><b>2</b><p>Shortlink page par process complete karke website par wapas aao. Kam se kam 2 minute lagenge.</p></div>
+      <div class="pg-gate-step"><b>3</b><p>Verification successful hone par is device par <strong>24 ghante</strong> ka access activate ho jayega.</p></div>
+    </div>
+    <div class="pg-gate-footer">
+      <div class="pg-gate-secure">${ic('shield-check')} <span>Secure device verification</span></div>
+      <button class="pg-gate-button" id="pgVerifyNow">Verify Now ${ic('arrow-right')}</button>
+      <p id="pgVerifyMsg" class="pg-gate-msg" aria-live="polite">Free access · No account needed</p>
+    </div>
+  </section></div>`;
+  const btn = $('#pgVerifyNow'), msg = $('#pgVerifyMsg');
+  btn.addEventListener('click', async () => {
+    if (S.gateBusy) return;
+    S.gateBusy = true; btn.disabled = true; btn.innerHTML = 'Creating link…'; msg.textContent = 'Secure short link ban raha hai. Please wait…';
+    try {
+      const r = await fetch('/api/shorten', { method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({returnTo: location.hash || '#/'}) });
+      const j = await r.json();
+      if (!r.ok || !j.url) throw new Error(j.error || 'Shortener link create nahi hua.');
+      location.href = j.url;
+    } catch(e) { msg.textContent = e.message || 'Network error. Retry karo.'; btn.disabled = false; btn.innerHTML = 'Verify Now ' + ic('arrow-right'); }
+    finally { S.gateBusy = false; }
+  });
+  hydrateIcons(root);
+}
+async function completePrimeReturn() {
+  const u = new URL(location.href), sid = u.searchParams.get('verify_sid');
+  if (!sid) return false;
+  const hash = location.hash || '#/';
+  try {
+    const r = await fetch('/api/verify', { method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body:JSON.stringify({sid}) });
+    const j = await r.json();
+    u.searchParams.delete('verify_sid'); history.replaceState(null, '', u.pathname + u.search + hash);
+    if (r.ok && j.allowed) { S.accessGranted = true; S.accessLoaded = true; return true; }
+    alert(j.error || 'Verification fail hui. Verify Now dobara try karo.');
+    return false;
+  } catch (_) { alert('Verification server se connect nahi ho paya.'); return false; }
+}
+
+/* ════════════════════════════ router ════════════════════════════ */
+function route() {
+  const app = $('#app');
+  // leaving: remember scroll + list depth for back navigation
+  if (S.cur && S.list) S.memo.set(S.cur, { y: window.scrollY, n: S.list.n });
+  S.cleanups.splice(0).forEach(fn => { try { fn(); } catch (e) {} });
+  S.scanId++; S.list = null;
+  S.cur = location.hash || '#/';
+  S.restore = !S.fwd; S.fwd = false;
+  if (S.loadError) { renderError(app); return; }
+  if (!S.model) { app.innerHTML = skeletonGrid(6); return; }
+  const p = parseHash(), M = S.model;
+  document.title = 'PRIME GHOST — Rojgar With Ankit';
+  if (isProtectedRoute(p) && !S.accessGranted) {
+    if (!S.accessLoaded) { app.innerHTML = skeletonGrid(2); checkPrimeAccess().then(ok => { S.accessGranted = ok; S.accessLoaded = true; route(); }); return; }
+    renderPrimeGate(app); return;
+  }
+  try {
+    if (!p.length) viewHome(app);
+    else if (p[0] === 'search') viewSearch(app, p.length > 1 ? p.slice(1).join('/') : (S.restore ? null : ''));
+    else if (p[0] === 'b' && p[1]) {
+      const bw = M.byKey.get(p[1]);
+      const missing = (what) => { setHeader('#/', 'Not found'); app.innerHTML = `<div class="view">${stateBox({ icon: 'nosearch', title: what + ' not found', msg: 'It may have been renamed or removed in the latest update of rwa_batches.json.', actions: homeBtn })}</div>`; };
+      if (!bw) return missing('Batch');
+      if (p[2] === 's' && p[3]) {
+        const sw = bw.sMap.get(p[3]);
+        if (!sw) return missing('Subject');
+        if (p[4] === 'l' && p[5]) {
+          const li = lecKeys(sw).map.get(p[5]);
+          if (li == null) return missing('Lecture');
+          document.title = (str(sw.lectures[li].title) || 'Lecture') + ' — PRIME GHOST';
+          viewPlayer(app, bw, sw, li);
+        } else { document.title = sw.name + ' — PRIME GHOST'; viewSubject(app, bw, sw); }
+      } else { document.title = bw.name + ' — PRIME GHOST'; viewBatch(app, bw); }
+    } else { setHeader('#/', 'Not found'); app.innerHTML = `<div class="view">${stateBox({ icon: 'nosearch', title: 'Page not found', msg: 'That address does not exist.', actions: homeBtn })}</div>`; }
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="view">${stateBox({ err: true, title: 'Something went wrong', msg: 'This page could not be displayed: ' + (e && e.message || e), actions: homeBtn })}</div>`;
+  }
+  hydrateIcons(app);
+  const m = S.restore && S.memo.get(S.cur);
+  window.scrollTo(0, m ? m.y : 0);
+}
+function renderError(app) {
+  setHeader(null);
+  const file = location.protocol === 'file:';
+  app.innerHTML = `<div class="view">${stateBox({ err: true, icon: 'warn', title: 'Could not load the library',
+    html: `${esc(S.loadError)}${file ? '<br><br>You opened the page directly from your files (<code>file://</code>) — browsers block loading JSON that way. Host the two files on Netlify / Vercel, or open them through any static web server.' : '<br><br>Make sure <code>rwa_batches.json</code> sits in the same folder as <code>index.html</code>.'}`,
+    actions: `<button class="btn btn-r" id="retry">${ic('refresh')}Try again</button>` })}</div>`;
+  $('#retry').addEventListener('click', () => { $('#app').innerHTML = skeletonGrid(6); boot(); });
+}
+
+/* ════════════════════════════ data loading ════════════════════════════ */
+async function loadData() {
+  let res;
+  try { res = await fetch(JSON_URL, { cache: 'no-cache' }); }
+  catch (e) { throw new Error('The file could not be fetched (' + (e && e.message || 'network error') + ').'); }
+  if (!res.ok) throw new Error('rwa_batches.json responded with HTTP ' + res.status + '.');
+  let data;
+  try { data = await res.json(); }
+  catch (e) { throw new Error('rwa_batches.json is not valid JSON (' + (e && e.message || 'parse error') + ').'); }
+  return buildModel(data);   // parsed once, cached in memory for all navigation
+}
+let ready = false;
+async function boot() {
+  S.loadError = null; ready = false;
+  try { S.model = await loadData(); } catch (e) { S.model = null; S.loadError = e.message || String(e); }
+  ready = true;
+  if (!S.loadError && new URL(location.href).searchParams.has('verify_sid')) { await completePrimeReturn(); }
+  route();
+}
+
+
+/* ════════════════════════════ join-channel popup ════════════════════════════ */
+const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbD0ux1K0IBbhoBNfu44';
+function showGate() {
+  if (lsGet('pg_gate') === '1') return;
+  const g = document.createElement('div');
+  g.id = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Join update channel');
+  g.innerHTML = `<div class="gate-box"><div class="gate-ic">${ic('send')}</div><h2 class="prime-title">Join our update channel</h2>
+    <p>Get new batches, lectures and notes as soon as they are added.</p>
+    <a class="btn btn-g full" id="gJoin" href="${CHANNEL_URL}" target="_blank" rel="noopener noreferrer">Join now</a>
+    <button class="btn btn-o full" id="gSkip" type="button">Already joined</button></div>`;
+  document.body.appendChild(g);
+  const close = () => { lsSet('pg_gate', '1'); g.remove(); };
+  $('#gJoin').addEventListener('click', () => setTimeout(close, 150));   // link opens, then continue to the site
+  $('#gSkip').addEventListener('click', close);
+}
+
+/* ════════════════════════════ loader (PRIME ACADEMY spec) ════════════════════════════ */
+function runLoader() {
+  const WORDS = ['Learn', 'Explore', 'Master'], AT = [0, 900, 1800], el = $('#ldWord'), bar = $('#ldBar'), cnt = $('#ldCnt'), lbl = $('#ldLbl'), box = $('#loader');
+  let cur = -1, doneAt = false, closed = false;
+  const show = i => {
+    const put = () => { el.className = 'ld-word prime-title in'; el.innerHTML = WORDS[i] + '<span>.</span>'; };
+    if (cur < 0) put(); else { el.className = 'ld-word prime-title out'; setTimeout(put, 300); }
+    cur = i;
+  };
+  AT.forEach((t, i) => setTimeout(() => show(i), t));
+  setTimeout(() => { doneAt = true; }, 3100);
+  const t0 = performance.now();
+  const frame = now => {
+    const p = Math.min((now - t0) / 2700, 1);
+    let c = Math.round((1 - Math.pow(1 - p, 2.4)) * 100);
+    if (!ready && c > 99) { c = 99; lbl.textContent = 'LOADING ROJGAR WITH ANKIT DATA'; }
+    bar.style.width = c + '%'; cnt.textContent = String(c).padStart(3, '0');
+    if (doneAt && ready && !closed) {
+      closed = true; bar.style.width = '100%'; cnt.textContent = '100';
+      box.classList.add('exit'); setTimeout(() => { box.remove(); showGate(); }, 450); return;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ════════════════════════════ init ════════════════════════════ */
+(function init() {
+  // galaxy background (pure CSS animation — zero JS per frame)
+  const bg = $('#bg');
+  const rand = (i, salt, lo, hi) => { const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return Math.round((lo + (x - Math.floor(x)) * (hi - lo)) * 100) / 100; };
+  let h = '<div class="orbit" id="orbit"></div><div class="g1"></div><div class="g2"></div>';
+  const N = matchMedia('(max-width:640px)').matches ? 26 : 42;
+  for (let i = 0; i < N; i++) h += `<span class="star" style="left:${rand(i, 1, 0, 100)}%;top:${rand(i, 2, 0, 100)}%;width:${rand(i, 3, 1, 3.2)}px;height:${rand(i, 3, 1, 3.2)}px;opacity:${rand(i, 6, .25, .8)};animation-duration:${rand(i, 5, 5, 12)}s;animation-delay:${rand(i, 4, 0, 8)}s"></span>`;
+  bg.innerHTML = h + '<div class="vig"></div><div class="veil"></div><div class="light"></div>';
+  const img = new Image();
+  img.onload = () => { $('#orbit').style.backgroundImage = `url(${img.src})`; };
+  img.src = 'https://images-assets.nasa.gov/image/iss074e0089803/iss074e0089803~large.jpg';
+
+  hydrateIcons(document);
+  $('#yr').textContent = new Date().getFullYear();
+  $('#themeBtn').addEventListener('click', () => {
+    const light = !document.documentElement.classList.contains('light');
+    document.documentElement.className = light ? 'light' : 'dark';
+    lsSet('pg_theme', light ? 'light' : 'dark');
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = light ? '#f5f5f2' : '#050607';
+  });
+  // navigation intent: link clicks are "forward" (fresh scroll); back button / browser back restore position
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#/"]'); if (a && !a.dataset.back) S.fwd = true; }, true);
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.parentElement && t.parentElement.classList.contains('thumb')) {
+      const g = t.dataset.g || 0, p = t.parentElement; t.remove(); p.insertAdjacentHTML('afterbegin', fbThumb(g));
+    }
+  }, true);
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.prime-sheen'); if (!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty('--sheen-x', (e.clientX - r.left) + 'px'); c.style.setProperty('--sheen-y', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  window.addEventListener('hashchange', () => { if (S.model || S.loadError) route(); });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  setHeader(null);
+  $('#app').innerHTML = skeletonGrid(6);
+  runLoader();
+  boot();
+})();
+})();
+</script>
+</body>
+</html>
